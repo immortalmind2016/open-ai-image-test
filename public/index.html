@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Outfit Suggestion</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>AI Outfit Suggestion</h1>
+      <p>
+        Upload your photo and outing details. The app will suggest what you can
+        wear.
+      </p>
+
+      <form id="outfitForm">
+        <label>
+          Photo
+          <input type="file" name="photo" accept="image/*" required />
+        </label>
+
+        <label>
+          Outing type
+          <input
+            type="text"
+            name="outingType"
+            placeholder="Dinner, party, work, date, gym..."
+            required
+          />
+        </label>
+
+        <label>
+          Time of outing
+          <input type="text" name="timeOfOuting" placeholder="7:00 PM" required />
+        </label>
+
+        <label>
+          Height (cm)
+          <input type="number" name="heightCm" placeholder="175" />
+        </label>
+
+        <label>
+          Weight (kg)
+          <input type="number" name="weightKg" placeholder="70" />
+        </label>
+
+        <label>
+          Style preference
+          <input
+            type="text"
+            name="stylePreference"
+            placeholder="Casual, smart casual, elegant, streetwear..."
+          />
+        </label>
+
+        <label>
+          Budget
+          <input
+            type="text"
+            name="budget"
+            placeholder="Low, medium, high or amount"
+          />
+        </label>
+
+        <label>
+          Location
+          <input
+            type="text"
+            name="location"
+            placeholder="City/country (used to fetch live weather)"
+            required
+          />
+        </label>
+
+        <label>
+          Additional notes
+          <textarea
+            name="additionalNotes"
+            rows="4"
+            placeholder="Color preferences, items you already own, dress code..."
+          ></textarea>
+        </label>
+
+        <label class="checkbox-field">
+          <input type="checkbox" name="generatePreview" checked />
+          Generate outfit preview image
+        </label>
+
+        <button type="submit">Get outfit suggestion</button>
+      </form>
+
+      <section class="result">
+        <h2>Suggestion</h2>
+        <div id="resultText" class="result-text">No suggestion yet.</div>
+        <h3>Recommended links</h3>
+        <div id="linkCards" class="link-cards">
+          <p class="muted">Links will appear here after generating suggestion.</p>
+        </div>
+        <h3>Preview image</h3>
+        <div id="previewWrap" class="preview-wrap">
+          <p class="muted">Preview image will appear here after generation.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="./main.js"></script>
+  </body>
+  </html>
